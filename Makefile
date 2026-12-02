@@ -1,3 +1,6 @@
+# Set your local Windows lab password after ?=. An exported value takes precedence.
+export WIN_ADMIN_PASSWORD ?=
+
 VENDOR=Microsoft
 NAME=Windows
 IMAGE_FORMAT=qcow2

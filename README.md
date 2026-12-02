@@ -4,20 +4,26 @@ Place this folder within a vrnetlab checkout. Supply an English x64 Windows Serv
 
 ## Configure the lab password
 
-Choose a password that meets Windows Server's password complexity requirements. Before building or resuming an installation, enter it at the hidden prompt below. Setup uses it for the `clab` local administrator, automatic sign-in, and the built-in `Administrator` account. Use `clab` and that password for RDP. Reusing an already installed disk preserves its guest credentials.
+Open `Makefile` and enter your own Windows Server password after `export WIN_ADMIN_PASSWORD ?=`. Leave the value unquoted. In a Makefile password, write a literal dollar sign as `$$` and a literal hash as `\#`. Keep your edited Makefile local. An already exported `WIN_ADMIN_PASSWORD` takes precedence over the value in the file.
+
+Choose a password that meets Windows Server's complexity requirements. Setup uses it for `clab`, automatic sign-in, and the built-in `Administrator` account. Sign in to RDP as `clab` with the password you chose. Existing disks keep their original password.
+
+If you prefer to keep the password out of the Makefile, enter it in Bash with a hidden prompt before building:
 
 ```bash
 read -r -s -p "Windows lab administrator password: " WIN_ADMIN_PASSWORD
 printf '\n'
 export WIN_ADMIN_PASSWORD
+```
 
+### Build the image
+
+```bash
 # Server Core (default)
 WIN_ISO=/path/to/WindowsServer.iso make build
 
 # Server with Desktop Experience
 WIN_SERVER_MODE=desktop WIN_ISO=/path/to/WindowsServer.iso make build
-
-unset WIN_ADMIN_PASSWORD
 ```
 
 Keep the generated answer files, answer ISO, disk, and Docker image private. They contain or use the chosen credentials.
