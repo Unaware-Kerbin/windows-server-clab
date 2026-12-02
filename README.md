@@ -4,17 +4,17 @@ Place this folder within a vrnetlab checkout. Supply an English x64 Windows Serv
 
 ## Configure the lab password
 
-Open `Makefile` and enter your own Windows Server password after `export WIN_ADMIN_PASSWORD ?=`. Leave the value unquoted. In a Makefile password, write a literal dollar sign as `$$` and a literal hash as `\#`. Keep your edited Makefile local. An already exported `WIN_ADMIN_PASSWORD` takes precedence over the value in the file.
+1. From the `windows-server-clab` folder, run `nano Makefile`. You can also open the file named `Makefile` in your usual text editor.
+2. Find this line near the top of the file:
 
-Choose a password that meets Windows Server's complexity requirements. Setup uses it for `clab`, automatic sign-in, and the built-in `Administrator` account. Sign in to RDP as `clab` with the password you chose. Existing disks keep their original password.
+   ```makefile
+   export WIN_ADMIN_PASSWORD ?=
+   ```
 
-If you prefer to keep the password out of the Makefile, enter it in Bash with a hidden prompt before building:
+3. Type your own password after the `=`. Leave it unquoted. Choose a strong password that meets Windows Server's complexity requirements. If it contains a dollar sign, type `$$` for that character. If it contains a hash, type `\#`.
+4. In Nano, press **Ctrl+O**, then **Enter** to save, and **Ctrl+X** to exit. Keep this edited file on your own machine and leave it out of your commits.
 
-```bash
-read -r -s -p "Windows lab administrator password: " WIN_ADMIN_PASSWORD
-printf '\n'
-export WIN_ADMIN_PASSWORD
-```
+Use `clab` and the password you chose to sign in over RDP. The setting applies when installing Windows on a new disk. An existing disk keeps its current password. If your shell already has an exported `WIN_ADMIN_PASSWORD`, that value takes precedence over the Makefile.
 
 ### Build the image
 
