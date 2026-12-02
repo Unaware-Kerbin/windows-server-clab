@@ -1,0 +1,8 @@
+*.iso
+*.qcow2*
+build-*/
+__pycache__/
+docker/vrnetlab.py
+docker/healthcheck.py
+docker/test_vrnetlab.py
+*.log
